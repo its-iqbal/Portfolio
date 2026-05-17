@@ -1,0 +1,76 @@
+/* ---- Skills --------------------------------------------- */
+.skills__table {
+  border: 1px solid var(--border);
+}
+
+.skill-group {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--t-med);
+}
+
+.skill-group:last-child {
+  border-bottom: none;
+}
+
+.skill-group:hover {
+  background: var(--surface);
+}
+
+.skill-group__label {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  padding: 20px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  padding-top: 22px;
+}
+
+.skill-group__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 20px 24px;
+  align-items: flex-start;
+}
+
+/* Skill pill — hover reveals a subtle accent underline */
+.skill-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-2);
+  padding: 5px 12px;
+  border: 1px solid var(--border);
+  background: transparent;
+  cursor: default;
+  transition: color var(--t-fast), border-color var(--t-fast);
+  position: relative;
+}
+
+.skill-pill:hover {
+  color: var(--text);
+  border-color: var(--border-strong);
+}
+
+/* ---- Responsive ----------------------------------------- */
+@media (max-width: 640px) {
+  .skill-group {
+    grid-template-columns: 1fr;
+  }
+
+  .skill-group__label {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+  }
+
+  .skill-group__tags {
+    padding: 14px 20px;
+  }
+}

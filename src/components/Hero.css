@@ -1,0 +1,275 @@
+/* ---- Hero ------------------------------------------------- */
+.hero {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding-top: 68px; /* navbar height */
+  position: relative;
+}
+
+.hero__inner {
+  display: flex;
+  align-items: center;
+  gap: 80px;
+  padding-top: 60px;
+  padding-bottom: 80px;
+}
+
+/* ---- Left column ----------------------------------------- */
+.hero__content {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+}
+
+/* Status line */
+.hero__status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--text-2);
+  margin-bottom: 28px;
+  letter-spacing: 0.05em;
+}
+
+.hero__status-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #4ade80;
+  flex-shrink: 0;
+}
+
+/* Name — huge, tight, display */
+.hero__name {
+  font-size: clamp(2.6rem, 5.5vw, 5rem);
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.04em;
+  color: var(--text);
+  margin-bottom: 22px;
+  white-space: nowrap;
+}
+
+/* Role row */
+.hero__role-row {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 28px;
+  font-size: 1rem;
+  color: var(--text-2);
+}
+
+.hero__role-typed {
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.cursor {
+  animation: blink 1s step-end infinite;
+  color: var(--accent);
+}
+
+/* Bio */
+.hero__bio {
+  font-size: 1rem;
+  color: var(--text-2);
+  line-height: 1.8;
+  max-width: 480px;
+  margin-bottom: 40px;
+}
+
+/* Stats — raw numbers, no glass card */
+.hero__stats {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  margin-bottom: 40px;
+  border: 1px solid var(--border);
+  width: fit-content;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 14px 24px;
+}
+
+.stat__num {
+  font-family: var(--font-display);
+  font-size: 1.7rem;
+  font-weight: 800;
+  color: var(--text);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.stat__label {
+  font-size: 0.72rem;
+  color: var(--text-3);
+  margin-top: 3px;
+  font-family: var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.stat__sep {
+  width: 1px;
+  height: 48px;
+  background: var(--border);
+  flex-shrink: 0;
+}
+
+/* CTA buttons */
+.hero__ctas {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 32px;
+}
+
+/* Social links — inline row with a top rule */
+.hero__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0;
+  border-top: 1px solid var(--border);
+  padding-top: 20px;
+}
+
+.hero__socials a {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.83rem;
+  color: var(--text-2);
+  transition: color var(--t-fast);
+  font-family: var(--font-mono);
+  padding: 4px 20px 4px 0;
+  margin-right: 20px;
+  border-right: 1px solid var(--border);
+}
+
+.hero__socials a:last-child {
+  border-right: none;
+  padding-right: 0;
+  margin-right: 0;
+}
+
+.hero__socials a:hover {
+  color: var(--accent);
+}
+
+/* ---- Right column: Code panel ---------------------------- */
+.hero__code-panel {
+  flex: 0 0 430px;
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  overflow: hidden;
+}
+
+.code-panel__bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg);
+}
+
+.code-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+}
+
+.code-dot--r { background: #ff5f56; }
+.code-dot--y { background: #ffbd2e; }
+.code-dot--g { background: #27c93f; }
+
+.code-panel__filename {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-3);
+  margin-left: 8px;
+}
+
+.code-panel__body {
+  padding: 24px;
+  margin: 0;
+  overflow: hidden;
+}
+
+.code-panel__body code {
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.8;
+  color: var(--text-2);
+  white-space: pre;
+}
+
+/* Subtle syntax highlight via color */
+.code-panel__body code {
+  /* No library needed — just a consistent dim tone */
+  color: #8a9ab5;
+}
+
+/* ---- Scroll hint ----------------------------------------- */
+.hero__scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 28px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.hero__scroll-line {
+  width: 40px;
+  height: 1px;
+  background: var(--border-strong);
+}
+
+/* ---- Responsive ----------------------------------------- */
+@media (max-width: 1100px) {
+  .hero__code-panel { flex: 0 0 340px; }
+  .hero__inner { gap: 48px; }
+}
+
+@media (max-width: 900px) {
+  .hero__inner {
+    flex-direction: column;
+    gap: 48px;
+    padding-top: 40px;
+  }
+
+  .hero__code-panel {
+    flex: none;
+    width: 100%;
+    max-width: 540px;
+  }
+
+  .hero__name {
+    font-size: clamp(3rem, 10vw, 5rem);
+    white-space: normal;
+  }
+  .hero__scroll-hint { display: none; }
+}
+
+@media (max-width: 480px) {
+  .stat { padding: 12px 16px; }
+  .stat__num { font-size: 1.4rem; }
+}

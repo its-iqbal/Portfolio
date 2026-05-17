@@ -1,0 +1,100 @@
+/* ---- Education ------------------------------------------ */
+.edu-list {
+  border: 1px solid var(--border);
+}
+
+.edu-row {
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  border-bottom: 1px solid var(--border);
+  transition: background var(--t-med);
+}
+
+.edu-row:last-child {
+  border-bottom: none;
+}
+
+.edu-row:hover {
+  background: var(--surface);
+}
+
+.edu-row__left {
+  padding: 28px 24px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.edu-status {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 3px 8px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+.edu-status--active {
+  border-color: #4ade80;
+  color: #4ade80;
+}
+
+.edu-duration {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--text-3);
+  line-height: 1.5;
+}
+
+.edu-row__content {
+  padding: 28px 32px;
+}
+
+.edu-degree {
+  font-size: 1.25rem;
+  margin-bottom: 4px;
+}
+
+.edu-institution {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--accent);
+  margin-bottom: 14px;
+  letter-spacing: 0.04em;
+}
+
+.edu-desc {
+  font-size: 0.9rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 16px;
+}
+
+.edu-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+/* ---- Responsive ----------------------------------------- */
+@media (max-width: 640px) {
+  .edu-row {
+    grid-template-columns: 1fr;
+  }
+
+  .edu-row__left {
+    border-right: none;
+    border-bottom: 1px solid var(--border);
+    flex-direction: row;
+    align-items: center;
+    padding: 16px 20px;
+    gap: 12px;
+  }
+
+  .edu-row__content {
+    padding: 20px;
+  }
+}

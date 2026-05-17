@@ -1,0 +1,220 @@
+/* ================================================================
+   IQBAL.DEV — Design System (Editorial / High-Contrast)
+   ================================================================ */
+
+/* ---- CSS Custom Properties ----------------------------------- */
+:root {
+  /* Core palette: near-black background, warm off-white, one punchy accent */
+  --bg:          #0f0f0f;
+  --bg-section:  #141414;
+  --surface:     #1a1a1a;
+  --border:      #2a2a2a;
+  --border-strong: #404040;
+
+  --text:        #efefef;
+  --text-2:      #a0a0a0;
+  --text-3:      #5a5a5a;
+
+  /* Single accent — high-contrast amber, not a gradient */
+  --accent:      #e8c547;
+  --accent-dim:  #c9a93a;
+
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body:    'DM Sans', sans-serif;
+  --font-mono:    'JetBrains Mono', monospace;
+
+  /* Spacing */
+  --section-padding: 110px 0;
+
+  /* Transitions — intentionally snappy, not floaty */
+  --ease: cubic-bezier(0.25, 0, 0.1, 1);
+  --t-fast: 150ms var(--ease);
+  --t-med:  250ms var(--ease);
+}
+
+/* ---- Reset & Base ------------------------------------------- */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+  overflow-x: hidden;
+  /* Subtle noise texture — the "human" layer */
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* ---- Scrollbar -------------------------------------------- */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border-strong); }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+/* ---- Selection (the quirky detail) ----------------------- */
+::selection {
+  background: var(--accent);
+  color: #0f0f0f;
+}
+
+/* ---- Typography ------------------------------------------- */
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* ---- Utility Classes -------------------------------------- */
+.container {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 0 28px;
+}
+
+.section {
+  padding: var(--section-padding);
+  position: relative;
+}
+
+/* Section headers — left-aligned, editorial, not centered */
+.section-header {
+  margin-bottom: 72px;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  margin-bottom: 14px;
+  /* No pill badge, just a raw label with a line */
+  border-left: 2px solid var(--accent);
+  padding-left: 10px;
+}
+
+.section-title {
+  font-size: clamp(2.2rem, 5vw, 3.6rem);
+  color: var(--text);
+}
+
+.section-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.section-subtitle {
+  font-size: 1rem;
+  color: var(--text-2);
+  max-width: 520px;
+  margin-top: 14px;
+  line-height: 1.75;
+}
+
+/* ---- Divider -------------------------------------------- */
+.h-rule {
+  width: 100%;
+  height: 1px;
+  background: var(--border);
+  margin: 0;
+}
+
+/* ---- Buttons -------------------------------------------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 26px;
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast), transform var(--t-fast);
+  border: none;
+  text-decoration: none;
+  border-radius: 0; /* sharp — no pill, no radius */
+  letter-spacing: 0.01em;
+}
+
+/* Primary: solid amber, dark text */
+.btn-primary {
+  background: var(--accent);
+  color: #0f0f0f;
+  border: 2px solid var(--accent);
+}
+
+.btn-primary:hover {
+  background: transparent;
+  color: var(--accent);
+}
+
+/* Outline: sharp border, no fill */
+.btn-outline {
+  background: transparent;
+  color: var(--text);
+  border: 2px solid var(--border-strong);
+}
+
+.btn-outline:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* The micro-interaction quirk: buttons have a subtle "stamp" press on active */
+.btn:active {
+  transform: translateY(1px) scale(0.99);
+}
+
+/* ---- Tech Tag / Badge ----------------------------------- */
+.tag {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  padding: 3px 10px;
+  border: 1px solid var(--border-strong);
+  color: var(--text-2);
+  background: var(--surface);
+  white-space: nowrap;
+}
+
+/* ---- Animations ----------------------------------------- */
+@keyframes blink {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0; }
+}
+
+/* ---- Responsive ----------------------------------------- */
+@media (max-width: 768px) {
+  :root {
+    --section-padding: 80px 0;
+  }
+  .container {
+    padding: 0 20px;
+  }
+}

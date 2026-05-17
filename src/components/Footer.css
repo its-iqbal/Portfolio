@@ -1,0 +1,124 @@
+/* ---- Footer --------------------------------------------- */
+.footer {
+  border-top: 1px solid var(--border);
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr auto auto;
+  gap: 64px;
+  align-items: start;
+  padding-top: 80px;
+  padding-bottom: 80px;
+}
+
+.footer__brand {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  font-weight: 800;
+  color: var(--text);
+  letter-spacing: -0.02em;
+  display: block;
+}
+
+.footer__brand span {
+  color: var(--accent);
+}
+
+.footer__line {
+  font-size: 0.8rem;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+  max-width: 260px;
+  line-height: 1.7;
+  margin-top: 16px;
+}
+
+.footer__nav {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Column label */
+.footer__col-label {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-3);
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  margin-bottom: 4px;
+}
+
+.footer__link {
+  font-size: 0.88rem;
+  color: var(--text-2);
+  transition: color var(--t-fast);
+  display: block;
+}
+
+.footer__link:hover {
+  color: var(--accent);
+}
+
+.footer__socials {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.footer__socials a {
+  font-size: 0.88rem;
+  color: var(--text-2);
+  transition: color var(--t-fast);
+  font-family: var(--font-mono);
+  display: block;
+}
+
+.footer__socials a:hover {
+  color: var(--accent);
+}
+
+/* Bottom bar */
+.footer__bottom {
+  border-top: 1px solid var(--border);
+  padding: 20px 0;
+}
+
+.footer__bottom .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.75rem;
+  color: var(--text-3);
+  font-family: var(--font-mono);
+}
+
+/* ---- Responsive ----------------------------------------- */
+@media (max-width: 800px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    padding-top: 56px;
+    padding-bottom: 56px;
+  }
+
+  .footer__left {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 480px) {
+  .footer__inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+    padding-top: 48px;
+    padding-bottom: 48px;
+  }
+
+  .footer__nav, .footer__socials {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
