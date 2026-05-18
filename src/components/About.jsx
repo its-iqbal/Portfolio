@@ -67,7 +67,7 @@ export default function About() {
               <a href="mailto:imiqbal7070@gmail.com" className="btn btn-primary">
                 <i className="fas fa-paper-plane" /> Get in touch
               </a>
-              <a href="/Muhammad_Iqbal_Resume.pdf" className="btn btn-outline" download>
+              <a href="/Resume_M_Iqbal.pdf" className="btn btn-outline" download>
                 <i className="fas fa-download" /> Download Resume
               </a>
             </div>
