@@ -1,5 +1,34 @@
 export const projects = [
   {
+    id: "hr-portal",
+    title: "HR Management Portal",
+    subtitle: "Enterprise MERN Application",
+    category: "Web App",
+    techStack: ["MongoDB", "Express.js", "React", "Node.js", "Vite", "JWT"],
+    icon: "👥",
+    year: "2024",
+    problem: "Needed a centralized internal system for managing employee records, designations, and departmental movements with strict role-based access.",
+    architecture: "MERN stack architecture with JWT-based authentication. Express backend serves a REST API, React UI powered by Vite.",
+    description:
+      "A complete Human Resources portal built on the MERN stack. Features role-based access (System Admin vs Operator) to manage employee lifecycles and organisational data securely.",
+    features: [
+      "Role-based access control (Admin, Operator)",
+      "Employee lifecycle management",
+      "Department and designation tracking",
+      "Secure REST API with JWT authentication",
+      "Modern React UI built with Vite",
+    ],
+    highlights: [
+      "Full MERN stack implementation",
+      "Secure role-based routing and API protection",
+      "Local setup with MongoDB Community Server",
+    ],
+    github: "https://github.com/its-iqbal/HR-Portal",
+    demo: "",
+    screenshots: [],
+    featured: true,
+  },
+  {
     id: "insurance-portal",
     title: "Online Insurance Management Portal",
     subtitle: "Enterprise Web Application",
@@ -28,7 +57,7 @@ export const projects = [
     github: "https://github.com/its-iqbal/online-insurance",
     demo: "http://insuranceorg.somee.com/",
     screenshots: [],
-    featured: true,
+    featured: false,
   },
   {
     id: "llama-chatbot",
@@ -58,7 +87,7 @@ export const projects = [
     github: "#",
     demo: "#",
     screenshots: [],
-    featured: true,
+    featured: false,
   },
   {
     id: "event-management",
@@ -85,10 +114,10 @@ export const projects = [
       "Cloudinary for image storage — no bloated base64 in MongoDB",
       "JWT in httpOnly cookies, not localStorage",
     ],
-    github: "#",
-    demo: "#",
+    github: "https://github.com/its-iqbal/EventSphere",
+    demo: "https://event-sphere-xi.vercel.app/",
     screenshots: [],
-    featured: false,
+    featured: true,
   },
   {
     id: "movie-ticket",
